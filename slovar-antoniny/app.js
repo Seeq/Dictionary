@@ -16,17 +16,54 @@ $('#stars').innerHTML = Array.from({ length: 80 }, (_, i) =>
 $$('.abc b').forEach((b, i) => b.style.cssText = `--i:${i};--c:${['#ffd05c', '#ff9db5', '#7fd6c2', '#fff3d9', '#ff8a6b', '#8fc7f2'][i]};--x:${[-120, 95, -45, 135, 35, -85][i]}px;--o:${[-50, 40, 25, 70, -30, -65][i]}deg`);
 $('#pal').onclick = () => { const p = $('#pal'); p.classList.remove('yay'); void p.offsetWidth; p.classList.add('yay'); setTimeout(() => p.classList.remove('yay'), 1800); };
 
-// Список слов
-let letter = '';
-const letters = [...new Set(list.map(w => w.word[0].toUpperCase()))];
-$('#abc').innerHTML = ['', ...letters].map(l => `<button type="button" data-l="${esc(l)}">${esc(l) || 'Все'}</button>`).join('');
-const draw = () => {
-  const hit = list.filter(w => !letter || w.word[0].toUpperCase() === letter);
-  $('#grid').innerHTML = hit.map((w, i) => `<li><a href="#${esc(w.id)}" style="--c:${esc(w.color)};--a:${[-1.4, 1.1, -.7, 1.6][i % 4]}deg"><span class="pic"><img src="${esc(w.img)}" alt="${esc(w.word)}" width="1000" height="1000" loading="lazy"></span></a></li>`).join('');
-  $$('#abc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === letter));
+// Дождь из котиков: картинки cats/01.webp … cats/NN.webp
+const CATS = 30, pics = [];
+const loadCats = () => { if (!pics.length) for (let i = 1; i <= CATS; i++) { const im = new Image; im.src = `cats/${String(i).padStart(2, '0')}.webp`; pics.push(im); } };
+addEventListener('load', () => setTimeout(loadCats, 1200));
+const sky = $('#cats'), sx = sky.getContext('2d');
+let drops = [], queue = 0, bag = [], wait = 0, last = 0, rainId = 0;
+const nextPic = () => { // каждый котик выпадает по разу, прежде чем повториться
+  bag = bag.length ? bag : pics.filter(p => p.complete && p.naturalWidth);
+  return bag.length ? bag.splice(Math.floor(Math.random() * bag.length), 1)[0] : null;
 };
-$('#abc').onclick = e => { const b = e.target.closest('button'); if (b) { letter = b.dataset.l; draw(); } };
-draw();
+const rain = t => {
+  const dt = Math.min(.034, (t - last) / 1000 || 0), W = innerWidth, H = innerHeight, D = Math.min(2, devicePixelRatio || 1);
+  last = t;
+  if (sky.width !== Math.round(W * D) || sky.height !== Math.round(H * D)) { sky.width = Math.round(W * D); sky.height = Math.round(H * D); }
+  sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, sky.width, sky.height);
+  wait -= dt;
+  if (queue > 0 && wait <= 0) {
+    const im = nextPic();
+    if (im) {
+      const size = Math.min(W * .34, 190) * (.65 + Math.random() * .6), k = size / Math.max(im.naturalWidth, im.naturalHeight);
+      const soft = calm.matches;
+      drops.push({ im, w: im.naturalWidth * k, h: im.naturalHeight * k, x: Math.random() * W, y: -size, vx: soft ? 0 : (Math.random() - .5) * 120, vy: 120 + Math.random() * 220, a: soft ? 0 : (Math.random() - .5) * 1.2, va: soft ? 0 : (Math.random() - .5) * 4, sq: 0, hops: soft ? 0 : 1 + Math.round(Math.random()), g: soft ? 0 : 1100 });
+      queue--;
+    } else if (pics.every(p => p.complete)) queue = 0;
+    wait = .11;
+  }
+  for (const d of drops) {
+    d.vy += d.g * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.a += d.va * dt; d.sq = Math.max(0, d.sq - dt * 4);
+    const floor = H - d.h * .42;
+    if (d.hops && d.vy > 0 && d.y > floor) { d.y = floor; d.vy *= -.55; d.va *= -.8; d.sq = 1; d.hops--; }
+    const s = Math.sin(d.sq * Math.PI) * .28, v = Math.min(.12, Math.abs(d.vy) / 9000);
+    sx.setTransform(D, 0, 0, D, d.x * D, d.y * D);
+    sx.scale(1 + s - v, 1 - s + v); sx.rotate(d.a);
+    sx.drawImage(d.im, -d.w / 2, -d.h / 2, d.w, d.h);
+  }
+  drops = drops.filter(d => d.y < H + d.h + d.w);
+  $('#rain').classList.toggle('go', queue > 0);
+  if (queue > 0 || drops.length) rainId = requestAnimationFrame(rain); else { rainId = 0; sky.hidden = true; }
+};
+$('#rain').onclick = () => {
+  loadCats();
+  queue = Math.min(90, queue + 45);
+  $('#pal').click();
+  if (!rainId) { sky.hidden = false; last = performance.now(); rainId = requestAnimationFrame(rain); }
+};
+
+// Список слов
+$('#grid').innerHTML = list.map((w, i) => `<li><a href="#${esc(w.id)}" style="--c:${esc(w.color)};--a:${[-1.4, 1.1, -.7, 1.6][i % 4]}deg"><span class="pic"><img src="${esc(w.img)}" alt="${esc(w.word)}" width="1000" height="1000" loading="lazy"></span></a></li>`).join('');
 
 // Карточки
 const view = $('#view'), track = $('#track');
@@ -102,13 +139,10 @@ const route = first => {
   first === true ? show(i) : warp(() => show(i));
 };
 addEventListener('hashchange', route);
-const random = () => { let i; do i = Math.floor(Math.random() * list.length); while (list.length > 1 && i === cur); location.hash = list[i].id; };
-$('#rnd').onclick = $('#rnd2').onclick = random;
 $('#close').onclick = () => { location.hash = 'all'; };
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
 const glide = top => scrollTo({ top, behavior: calm.matches ? 'instant' : 'smooth' });
-$('#toWords').onclick = e => { e.preventDefault(); glide($('#dict').getBoundingClientRect().top + scrollY); };
 $('#up').onclick = e => { e.preventDefault(); glide(0); };
 addEventListener('keydown', e => {
   if (view.hidden) return;
