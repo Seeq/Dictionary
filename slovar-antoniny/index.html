@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Толковый словарь Антонины</title>
-<meta name="claude:search" content="Иллюстрированный шуточный словарь переделанных слов: у каждого слова есть картинка, обычный вариант и толкование. Можно листать карточки, а по кнопке сверху падают котики. Рисованный мультяшный космос с конфетными холмами. Illustrated funny word dictionary, picture gallery.">
+<meta name="claude:search" content="Иллюстрированный шуточный словарь переделанных слов: у каждого слова есть картинка, обычный вариант и толкование. Можно листать карточки. Рисованный мультяшный космос с конфетными холмами. Illustrated funny word dictionary, picture gallery.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1a0b4d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Словарь">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main id="home">
@@ -24,7 +28,7 @@
       <circle cx="200" cy="150" r="105" fill="none" stroke="#2a1838" stroke-width="8"/>
       <path d="M97 168C20 215 30 245 120 228C215 210 350 155 375 105C385 75 340 85 303 112" fill="none" stroke="#2a1838" stroke-width="32" stroke-linecap="round"/><path d="M97 168C20 215 30 245 120 228C215 210 350 155 375 105C385 75 340 85 303 112" fill="none" stroke="#ffd76a" stroke-width="16" stroke-linecap="round"/>
     </svg>
-    <svg class="moon" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="#a9ead9" stroke="#2a1838" stroke-width="6"/><path d="M75 16A48 48 0 0 1 60 105Q98 70 75 16Z" fill="#4faeae"/><circle cx="44" cy="46" r="9" fill="#4faeae"/><circle cx="52" cy="80" r="6" fill="#4faeae"/></svg>
+    <button class="moon" id="rain" type="button" aria-label="Дождь из котиков"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 46L20 12L48 28M98 46L100 12L72 28" fill="#a9ead9" stroke="#2a1838" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="64" r="46" fill="#a9ead9" stroke="#2a1838" stroke-width="6"/><path d="M80 24A46 46 0 0 1 62 107Q98 76 80 24Z" fill="#4faeae"/><circle cx="34" cy="86" r="6" fill="#4faeae"/><circle cx="58" cy="34" r="5" fill="#4faeae"/><path d="M32 62q8 8 16 0M66 62q8 8 16 0M50 76q4 5 7 0q3 5 7 0" fill="none" stroke="#2a1838" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <svg class="ship" viewBox="0 0 220 110" aria-hidden="true">
       <path class="flame" d="M52 58L2 46L22 60L0 72L52 74Z" fill="#ffd76a" stroke="#2a1838" stroke-width="6" stroke-linejoin="round"/>
       <path d="M60 40L40 12L96 26ZM60 82L40 104L100 90Z" fill="#ff6b5e" stroke="#2a1838" stroke-width="6" stroke-linejoin="round"/>
@@ -34,17 +38,16 @@
     <div class="cloud c1"></div><div class="cloud c2"></div>
 
     <h1 aria-label="Толковый словарь Антонины"><span class="l1" data-pop>Толковый словарь</span><span class="l2" data-pop>Антонины</span></h1>
-    <button class="btn" id="rain" type="button">Дождь из котиков</button>
 
-    <svg class="hills" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg class="hills" viewBox="-1200 0 3600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#hl" transform="scale(-1 1)"/><use href="#hl" transform="translate(2400) scale(-1 1)"/><g id="hl">
       <path d="M0 210Q120 90 260 180T520 150T800 170T1040 120T1200 190V420H0Z" fill="#ffb7a1"/>
       <g stroke="#2a1838" stroke-width="7" stroke-linejoin="round"><g class="sway"><path d="M176 330V170" stroke="#2a1838" stroke-width="24"/><path d="M176 330V170" stroke="#fff3d9" stroke-width="11"/><circle cx="176" cy="135" r="52" fill="#7fd6c2"/><path d="M176 135m-26 0a26 26 0 1 1 26 26" fill="none" stroke="#fff3d9" stroke-width="10" stroke-linecap="round"/></g>
       <g class="sway s2"><path d="M1030 330V150" stroke-width="24"/><path d="M1030 330V150" stroke="#fff3d9" stroke-width="11"/><circle cx="1030" cy="110" r="60" fill="#ffd05c"/><path d="M1030 110m-30 0a30 30 0 1 1 30 30" fill="none" stroke="#fff3d9" stroke-width="11" stroke-linecap="round"/></g>
       <g class="sway s3"><path d="M762 330V225" stroke-width="20"/><path d="M762 330V225" stroke="#fff3d9" stroke-width="8"/><circle cx="762" cy="200" r="33" fill="#8fc7f2"/></g>
       <g class="sway"><path d="M438 330V215" stroke-width="20"/><path d="M438 330V215" stroke="#fff3d9" stroke-width="8"/><circle cx="438" cy="188" r="36" fill="#ff8a6b"/></g></g>
       <path d="M0 290Q160 210 330 280T640 262T930 280T1200 240V420H0Z" fill="#ff8fa3"/>
-      <path d="M-10 360Q180 290 400 345T800 340T1210 330V440H-10Z" fill="#e9537d" stroke="#2a1838" stroke-width="8"/>
-    </svg>
+      <path d="M-2 357Q180 290 400 345T800 340T1202 331V440H-2Z" fill="#e9537d"/><path d="M-2 357Q180 290 400 345T800 340T1202 331" fill="none" stroke="#2a1838" stroke-width="8"/>
+    </g></svg>
 
     <button id="pal" type="button" aria-label="Пощекотать словоеда">
       <span class="abc" aria-hidden="true"><b>Ы</b><b>Щ</b><b>Ж</b><b>Э</b><b>Ё</b><b>Ф</b></span>
@@ -71,7 +74,7 @@
   </header>
 
   <section class="dict" id="dict">
-    <h2>Все слова</h2>
+    <h2 class="sr">Все слова</h2>
     <ul id="grid"></ul>
   </section>
   <footer><svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q150 0 330 45T680 40T960 50T1200 25V90H0Z" fill="#1a0b4d"/></svg><div><p>Толковый словарь Антонины</p><a href="#top" id="up">Наверх</a></div></footer>
@@ -84,7 +87,7 @@
 </section>
 <canvas id="warp" hidden aria-hidden="true"></canvas>
 <canvas id="cats" hidden aria-hidden="true"></canvas>
-<script src="words.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="words.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

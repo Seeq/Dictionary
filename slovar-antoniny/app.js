@@ -17,6 +17,7 @@ $$('.abc b').forEach((b, i) => b.style.cssText = `--i:${i};--c:${['#ffd05c', '#f
 $('#pal').onclick = () => { const p = $('#pal'); p.classList.remove('yay'); void p.offsetWidth; p.classList.add('yay'); setTimeout(() => p.classList.remove('yay'), 1800); };
 
 // Дождь из котиков: картинки cats/01.webp … cats/NN.webp
+const SLOW = .6; // скорость дождя: 1 обычная, меньше значит медленнее
 const CATS = 30, pics = [];
 const loadCats = () => { if (!pics.length) for (let i = 1; i <= CATS; i++) { const im = new Image; im.src = `cats/${String(i).padStart(2, '0')}.webp`; pics.push(im); } };
 addEventListener('load', () => setTimeout(loadCats, 1200));
@@ -27,7 +28,7 @@ const nextPic = () => { // каждый котик выпадает по раз�
   return bag.length ? bag.splice(Math.floor(Math.random() * bag.length), 1)[0] : null;
 };
 const rain = t => {
-  const dt = Math.min(.034, (t - last) / 1000 || 0), W = innerWidth, H = innerHeight, D = Math.min(2, devicePixelRatio || 1);
+  const dt = Math.min(.034, (t - last) / 1000 || 0) * SLOW, W = innerWidth, H = innerHeight, D = Math.min(2, devicePixelRatio || 1);
   last = t;
   if (sky.width !== Math.round(W * D) || sky.height !== Math.round(H * D)) { sky.width = Math.round(W * D); sky.height = Math.round(H * D); }
   sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, sky.width, sky.height);
